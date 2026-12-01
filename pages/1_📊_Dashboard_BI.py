@@ -23,7 +23,7 @@ try:
     user = AuthService.get_or_create_default_user(db)
     user_id = user.id
 
-    st.title("Painel BI de Gastos de Cartão")
+    st.title("Fatura Cartão")
     st.caption("Visão consolidada de macrocategorias, comparativo histórico e lançamentos detalhados.")
 
     # 1. Filtros Superiores

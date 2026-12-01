@@ -22,7 +22,7 @@ Um aplicativo de **Inteligência Financeira Pessoal** que funciona com processam
 
 ## 2. Público-Alvo e Personas
 
-* **Persona Principal (Gabriel - Usuário Individual / Gestor Financeiro Pessoal):**  
+* **Persona Principal (Usuário Individual / Gestor Financeiro Pessoal):**  
   Profissional que possui múltiplos cartões de crédito em diferentes instituições e necessita de consolidação visual, relatórios categorizados e visão preditiva das parcelas futuras para planejamento orçamentário seguro, priorizando privacidade absoluta dos seus dados.
 * **Persona Secundária (Futuros Usuários do Sistema):**  
   Usuários adicionais que poderão utilizar a mesma instância da aplicação no futuro, exigindo que o sistema suporte autenticação e isolamento completo de dados por usuário desde a concepção.

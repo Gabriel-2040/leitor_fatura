@@ -56,6 +56,8 @@ python src/core/seed.py
 ./run.sh
 # ou
 python3 -m streamlit run app.py
+python-m streamlit run app.py
+
 ```
 Acesse no seu navegador: **`http://localhost:8501`**
 

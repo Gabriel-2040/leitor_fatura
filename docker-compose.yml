@@ -9,7 +9,7 @@ services:
       - "8501:8501"
     environment:
       - DATABASE_URL=sqlite:////app/data/financial.db
-      - SECRET_KEY=chave-local-segura-fintech-prod
+      - SECRET_KEY=${SECRET_KEY:-}
     volumes:
       # Persistência dos dados locais (banco SQLite e uploads)
       - ./data:/app/data

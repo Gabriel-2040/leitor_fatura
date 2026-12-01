@@ -41,7 +41,7 @@ finally:
 # Sidebar de Perfil e Navegação
 with st.sidebar:
     st.markdown("### **Fintech BI**")
-    st.markdown(f"**Usuário:** {st.session_state.get('user_name', 'Gabriel')}")
+    st.markdown(f"**Usuário:** {st.session_state.get('user_name', 'Usuário Pessoal')}")
     st.caption(f"Armazenamento 100% Local • `{st.session_state.get('user_email')}`")
     st.markdown("---")
     st.info(" **Dica de uso:** Acesse o menu lateral para importar suas faturas em PDF ou ver as projeções futuras de gastos.")

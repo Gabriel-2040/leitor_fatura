@@ -10,7 +10,7 @@
 html, body, .stApp {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     background-color: #161618 !important;
-    color: #e4e4e7 !important;
+    color: #b7b7bf !important;
 }
 
 /* ==========================================================================
@@ -50,7 +50,7 @@ html, body, .stApp {
 [data-testid="stSidebar"] p, 
 [data-testid="stSidebar"] span, 
 [data-testid="stSidebar"] label {
-    color: #e4e4e7 !important;
+    color: #9a9aa1 !important;
 }
 
 [data-testid="stSidebar"] h1, 
@@ -67,7 +67,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 p, span, li {
-    color: #e4e4e7;
+    color: #bab1bb;
 }
 
 /* Legendas e Textos Secundários */
@@ -118,7 +118,7 @@ hr {
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.06em;
-    color: #a1a1aa;
+    color: #434346;
     margin-bottom: 8px;
 }
 
@@ -157,7 +157,7 @@ hr {
     border-radius: 6px;
     padding: 14px 18px;
     margin-bottom: 16px;
-    color: #f4f4f5;
+    color: #434346;
     font-size: 0.92rem;
     border-top: 1px solid #2e2e34;
     border-right: 1px solid #2e2e34;
@@ -261,7 +261,7 @@ hr {
 }
 
 [data-testid="stFileUploader"] * {
-    color: #d4d4d8 !important;
+    color: #434346 !important;
 }
 
 /* Tabelas e Dataframes */
@@ -282,7 +282,7 @@ hr {
 
 .stTabs [data-baseweb="tab"] {
     background-color: transparent;
-    color: #a1a1aa !important;
+    color: #434346 !important;
     border-radius: 6px 6px 0 0;
     padding: 8px 16px;
     font-weight: 500;
@@ -291,7 +291,7 @@ hr {
 .stTabs [aria-selected="true"] {
     background-color: #222226 !important;
     color: #ffffff !important;
-    border-bottom: 2px solid #a1a1aa !important;
+    border-bottom: 2px solid #434346 !important;
     font-weight: 600 !important;
 }
 
