@@ -1,0 +1,22 @@
+[project]
+name = "leitor-fatura"
+version = "0.1.0"
+description = "Inteligência Financeira Pessoal - Leitor de Faturas de Cartão & BI"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "streamlit>=1.38.0",
+    "plotly>=5.24.0",
+    "pandas>=2.2.0",
+    "sqlalchemy>=2.0.30",
+    "alembic>=1.14.0",
+    "pdfplumber>=0.11.0",
+    "pypdf>=4.2.0",
+    "passlib[bcrypt]>=1.7.4",
+    "bcrypt>=4.1.0",
+    "python-dotenv>=1.0.1",
+    "pydantic>=2.7.0",
+]
+
+[tool.uv]
+package = false

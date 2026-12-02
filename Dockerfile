@@ -2,19 +2,24 @@
 # Multi-stage Dockerfile para o Aplicativo de Inteligência Financeira (Streamlit)
 # ==============================================================================
 
-# Estágio 1: Builder
+# Estágio 1: Builder com uv
 FROM python:3.12-slim AS builder
+
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
 
 WORKDIR /app
 
-# Instala ferramentas essenciais de compilação
+# Instala ferramentas essenciais de compilação caso alguma dependência exija
 RUN apt-get update && apt-get install -y --no-install-recommends \
     build-essential \
     && rm -rf /var/lib/apt/lists/*
 
-COPY requirements.txt .
+ENV UV_COMPILE_BYTECODE=1 \
+    UV_LINK_MODE=copy
 
-RUN pip install --no-cache-dir --user -r requirements.txt
+COPY pyproject.toml uv.lock ./
+
+RUN uv sync --locked --no-dev --no-install-project
 
 # Estágio 2: Runner final
 FROM python:3.12-slim AS runner
@@ -29,11 +34,11 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 # Cria usuário não-root para execução segura
 RUN useradd -m -u 1000 appuser
 
-# Copia pacotes instalados do estágio builder
-COPY --from=builder /root/.local /home/appuser/.local
+# Copia o ambiente virtual criado pelo uv no estágio builder
+COPY --from=builder --chown=appuser:appuser /app/.venv /app/.venv
 
-# Ajusta PATH do usuário appuser
-ENV PATH=/home/appuser/.local/bin:$PATH
+# Ajusta PATH para usar o .venv do uv
+ENV PATH=/app/.venv/bin:$PATH
 ENV PYTHONUNBUFFERED=1
 ENV PYTHONDONTWRITEBYTECODE=1
 

@@ -34,7 +34,7 @@
 
 ## 🛠️ Stack Tecnológica
 
-- **Linguagem & Backend:** Python 3.12+ (SQLAlchemy 2.0, Alembic, Pydantic v2, Passlib/Bcrypt)
+- **Linguagem & Backend:** Python 3.11+ com gerenciamento via `uv` (SQLAlchemy 2.0, Alembic, Pydantic v2, Passlib/Bcrypt)
 - **Extração de PDF:** `pdfplumber` e `pypdf`
 - **Frontend & BI:** Streamlit + CSS Customizado (*Fintech Dark Mode*) + Plotly Interativo
 - **Infraestrutura:** Docker, Docker Compose e GitHub Actions CI
@@ -46,19 +46,17 @@
 ### Opção 1: Execução Local Direta (Recomendado)
 
 ```bash
-# 1. Instale as dependências (se ainda não instalou)
-pip install -r requirements.txt
+# 1. Instale o uv (caso ainda não tenha) e sincronize as dependências
+uv sync
 
 # 2. Inicialize as migrações e o banco de dados
-alembic upgrade head
-python src/core/seed.py
+uv run alembic upgrade head
+uv run python src/core/seed.py
 
 # 3. Inicie o aplicativo Streamlit
 ./run.sh
 # ou
-python3 -m streamlit run app.py
-python-m streamlit run app.py
-
+uv run streamlit run app.py
 ```
 Acesse no seu navegador: **`http://localhost:8501`**
 
@@ -87,9 +85,9 @@ O projeto possui suíte completa de testes de QA cobrindo todos os critérios de
 # Executa todos os testes
 make test
 # ou manualmente:
-python3 tests/test_qa_suite.py -v
-python3 tests/test_database.py
-python3 tests/test_backend_services.py
+uv run python tests/test_qa_suite.py -v
+uv run python tests/test_database.py
+uv run python tests/test_backend_services.py
 ```
 
 ---
@@ -120,6 +118,7 @@ python3 tests/test_backend_services.py
 ├── docker-compose.yml          # Orquestração Docker
 ├── Dockerfile                  # Container multi-stage
 ├── Makefile                    # Comandos rápidos de automação
-├── requirements.txt            # Dependências Python
+├── pyproject.toml              # Configuração e dependências Python (uv)
+├── uv.lock                     # Lockfile reprodutível das dependências
 └── run.sh                      # Script facilitador de execução
 ```

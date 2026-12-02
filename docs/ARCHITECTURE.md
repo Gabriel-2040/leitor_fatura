@@ -82,7 +82,8 @@ leitor_fatura_cartao/
 ├── docker-compose.yml         # Orquestração do ambiente completo (App + DB)
 ├── Dockerfile                 # Container unificado da aplicação Streamlit
 ├── Makefile                   # Comandos facilitadores de automação
-├── requirements.txt           # Dependências Python unificadas
+├── pyproject.toml             # Dependências e configuração do projeto (uv)
+├── uv.lock                    # Lockfile reprodutível das dependências
 ├── .env.example               # Exemplo de configuração de variáveis de ambiente
 ├── alembic.ini                # Configuração de migrations do banco
 ├── migrations/                # Versionamento de schema de banco (Alembic)

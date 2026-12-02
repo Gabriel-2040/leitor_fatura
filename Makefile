@@ -2,6 +2,7 @@
 
 help:
 	@echo "Comandos disponíveis:"
+	@echo "  make install      - Sincroniza dependências e ambiente virtual com uv"
 	@echo "  make run          - Inicia a aplicação Streamlit localmente"
 	@echo "  make test         - Executa todos os testes de QA e auditoria"
 	@echo "  make migrate      - Executa migrações do banco com Alembic"
@@ -9,19 +10,22 @@ help:
 	@echo "  make docker-up    - Sobe a aplicação em container Docker via Compose"
 	@echo "  make docker-down  - Para o container Docker"
 
+install:
+	@uv sync
+
 run:
-	@export PATH="$$HOME/.local/bin:$$PATH" && python3 -m streamlit run app.py --server.port 8501
+	@uv run streamlit run app.py --server.port 8501
 
 test:
-	@PYTHONPATH=. python3 tests/test_qa_suite.py -v
-	@PYTHONPATH=. python3 tests/test_database.py
-	@PYTHONPATH=. python3 tests/test_backend_services.py
+	@PYTHONPATH=. uv run python tests/test_qa_suite.py -v
+	@PYTHONPATH=. uv run python tests/test_database.py
+	@PYTHONPATH=. uv run python tests/test_backend_services.py
 
 migrate:
-	@PYTHONPATH=. alembic upgrade head
+	@PYTHONPATH=. uv run alembic upgrade head
 
 seed:
-	@PYTHONPATH=. python3 src/core/seed.py
+	@PYTHONPATH=. uv run python src/core/seed.py
 
 docker-build:
 	@docker compose build
