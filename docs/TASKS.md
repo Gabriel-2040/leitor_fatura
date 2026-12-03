@@ -42,7 +42,7 @@
 - [x] Validar critérios de aceite das Histórias de Usuário US-01 a US-07 (`tests/test_qa_suite.py`)
 
 ## [MLOPS] Infraestrutura & Execução Local
-- [x] Criar `requirements.txt` com todas as dependências fixadas
+- [x] Criar `pyproject.toml` e `uv.lock` com todas as dependências gerenciadas via `uv`
 - [x] Criar `.env.example` com parâmetros de banco e segurança
 - [x] Criar `Dockerfile` otimizado para a aplicação Streamlit
 - [x] Criar `docker-compose.yml` para execução isolada com um único comando
