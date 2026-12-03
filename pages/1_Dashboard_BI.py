@@ -1,9 +1,9 @@
 from pathlib import Path
 import streamlit as st
 
-st.set_page_config(page_title="Dashboard BI - Faturas", layout="wide")
+st.set_page_config(page_title="Dashboard BI - Faturas", page_icon="■", layout="wide")
 
-# Aplica CSS
+# Aplica CSS Bauhaus
 css_path = Path(__file__).parent.parent / "assets" / "styles.css"
 if css_path.exists():
     with open(css_path, "r", encoding="utf-8") as f:
@@ -14,7 +14,12 @@ from src.services.auth_service import AuthService
 from src.services.analytics import AnalyticsService
 from src.models.institution import Institution
 from src.models.invoice import Invoice
-from src.ui.metrics import render_kpi_card, render_info_banner
+from src.ui.metrics import (
+    render_bauhaus_header,
+    render_section_title,
+    render_kpi_card,
+    render_info_banner,
+)
 from src.ui.charts import render_category_donut_chart, render_monthly_history_chart
 from src.ui.tables import render_invoice_items_editor
 
@@ -23,8 +28,12 @@ try:
     user = AuthService.get_or_create_default_user(db)
     user_id = user.id
 
-    st.title("Fatura Cartão")
-    st.caption("Visão consolidada de macrocategorias, comparativo histórico e lançamentos detalhados.")
+    render_bauhaus_header(
+        index_label="01 // PAINEL ANALÍTICO BI",
+        title="Fatura Cartão",
+        subtitle="Visão consolidada de macrocategorias, comparativo histórico e lançamentos detalhados.",
+        shape="trio",
+    )
 
     # 1. Filtros Superiores
     institutions = db.query(Institution).all()
@@ -32,13 +41,18 @@ try:
     for inst in institutions:
         inst_options[inst.slug] = inst.name
 
-    # Busca faturas disponíveis para montar opções de seleção
-    invoices = db.query(Invoice).filter(Invoice.user_id == user_id).order_by(Invoice.reference_year.desc(), Invoice.reference_month.desc()).all()
+    invoices = (
+        db.query(Invoice)
+        .filter(Invoice.user_id == user_id)
+        .order_by(Invoice.reference_year.desc(), Invoice.reference_month.desc())
+        .all()
+    )
 
     if not invoices:
         render_info_banner(
-            "⚠️ **Nenhuma fatura encontrada.**<br>Acesse a aba <b>💳 Faturas e Upload</b> para fazer o upload do seu primeiro PDF.",
-            "warning"
+            "<strong>Nenhuma fatura encontrada.</strong><br>"
+            "Acesse a página <b>Faturas e Upload</b> para importar o seu primeiro PDF.",
+            "warning",
         )
         st.stop()
 
@@ -47,10 +61,9 @@ try:
         selected_inst_slug = st.selectbox(
             "Instituição Emissora",
             options=list(inst_options.keys()),
-            format_func=lambda x: inst_options[x]
+            format_func=lambda x: inst_options[x],
         )
 
-    # Filtra as faturas pela instituição selecionada
     filtered_invoices = invoices
     if selected_inst_slug != "all":
         filtered_invoices = [inv for inv in invoices if inv.institution.slug == selected_inst_slug]
@@ -68,10 +81,9 @@ try:
         selected_inv_key = st.selectbox(
             "Fatura de Referência",
             options=list(inv_options.keys()),
-            format_func=lambda x: inv_options[x]
+            format_func=lambda x: inv_options[x],
         )
 
-    # Extrai o ano e mês da seleção
     parts = selected_inv_key.split("_")
     sel_year = int(parts[0])
     sel_month = int(parts[1])
@@ -97,7 +109,8 @@ try:
             "Total da Fatura",
             f"R$ {kpi['current_total']:,.2f}",
             f"Vencimento: {target['due_date']}",
-            "neutral"
+            "neutral",
+            shape="square",
         )
 
     with col2:
@@ -107,8 +120,9 @@ try:
         render_kpi_card(
             "Comparativo Mensal",
             f"{sign}{diff:.1f}%",
-            f"vs anterior (R$ {kpi['previous_total']:,.0f})" if kpi['previous_total'] > 0 else "Sem histórico",
-            trend
+            f"vs anterior (R$ {kpi['previous_total']:,.0f})" if kpi["previous_total"] > 0 else "Sem histórico",
+            trend,
+            shape="triangle",
         )
 
     with col3:
@@ -118,31 +132,33 @@ try:
                 "Maior Macrocategoria",
                 f"R$ {top['amount']:,.2f}",
                 f"{top['name']} ({top['percentage']:.1f}%)",
-                "up"
+                "up",
+                shape="circle",
             )
         else:
-            render_kpi_card("Maior Macrocategoria", "R$ 0,00", "-", "neutral")
+            render_kpi_card("Maior Macrocategoria", "R$ 0,00", "-", "neutral", shape="circle")
 
     with col4:
         render_kpi_card(
             "Transações",
             f"{kpi['items_count']} itens",
             f"Fechamento: {target['closing_date']}",
-            "neutral"
+            "neutral",
+            shape="diamond",
         )
 
     st.markdown("<br>", unsafe_allow_html=True)
 
-    # 4. Gráficos de BI (Plotly)
+    # 4. Gráficos de BI (Plotly Bauhaus)
     col_chart1, col_chart2 = st.columns(2)
 
     with col_chart1:
-        st.markdown("##### Distribuição por Macrocategoria")
+        render_section_title("Distribuição por Macrocategoria", shape="circle", color="yellow")
         fig_donut = render_category_donut_chart(data["by_category"])
         st.plotly_chart(fig_donut, use_container_width=True)
 
     with col_chart2:
-        st.markdown("##### Evolução Histórica das Faturas")
+        render_section_title("Evolução Histórica das Faturas", shape="square", color="blue")
         fig_history = render_monthly_history_chart(data["monthly_history"])
         st.plotly_chart(fig_history, use_container_width=True)
 

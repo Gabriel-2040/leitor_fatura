@@ -4,6 +4,8 @@ import pandas as pd
 from sqlalchemy.orm import Session
 from src.services.categorizer import CategorizerService
 from src.models.category import Category
+from src.ui.metrics import render_section_title
+
 
 def render_invoice_items_editor(db: Session, user_id: str, items_data: List[Dict[str, Any]]):
     """
@@ -14,12 +16,10 @@ def render_invoice_items_editor(db: Session, user_id: str, items_data: List[Dict
         st.info("Nenhum lançamento encontrado nesta fatura.")
         return
 
-    # Obtém todas as categorias disponíveis no banco para o dropdown
     categories = db.query(Category).order_by(Category.name.asc()).all()
     cat_names = [c.name for c in categories]
     cat_map_by_name = {c.name: c.id for c in categories}
 
-    # Monta DataFrame Pandas para o st.data_editor
     df = pd.DataFrame([
         {
             "id": item["id"],
@@ -32,33 +32,31 @@ def render_invoice_items_editor(db: Session, user_id: str, items_data: List[Dict
         for item in items_data
     ])
 
-    st.markdown("##### 📝 Lançamentos da Fatura")
-    st.caption("💡 *Altere a categoria diretamente na tabela abaixo. O sistema memorizará sua escolha para faturas futuras (Aprendizado por Reforço).*")
+    render_section_title("Lançamentos da Fatura", shape="square", color="yellow")
+    st.caption("Altere a categoria diretamente na tabela abaixo. O sistema memorizará sua escolha para faturas futuras.")
 
-    # Configuração de colunas do st.data_editor
     column_config = {
-        "id": None,  # Oculta o ID técnico
+        "id": None,
         "Data": st.column_config.TextColumn("Data da Compra", disabled=True, width="small"),
         "Descrição": st.column_config.TextColumn("Estabelecimento / Descrição", disabled=True, width="large"),
         "Categoria": st.column_config.SelectboxColumn(
             "Categoria",
             options=cat_names,
             required=True,
-            width="medium"
+            width="medium",
         ),
         "Parcela": st.column_config.TextColumn("Parcela", disabled=True, width="small"),
         "Valor (R$)": st.column_config.NumberColumn(
             "Valor (R$)",
             format="R$ %.2f",
             disabled=True,
-            width="small"
+            width="small",
         ),
     }
 
-    # Chave única baseada nos IDs presentes
     editor_key = f"editor_items_{items_data[0]['id'] if items_data else 'empty'}"
 
-    edited_df = st.data_editor(
+    st.data_editor(
         df,
         column_config=column_config,
         use_container_width=True,
@@ -66,7 +64,6 @@ def render_invoice_items_editor(db: Session, user_id: str, items_data: List[Dict
         key=editor_key,
     )
 
-    # Detecta alterações feitas pelo usuário
     if editor_key in st.session_state and "edited_rows" in st.session_state[editor_key]:
         edited_rows = st.session_state[editor_key]["edited_rows"]
         if edited_rows:
@@ -76,7 +73,6 @@ def render_invoice_items_editor(db: Session, user_id: str, items_data: List[Dict
                     new_cat_name = changes["Categoria"]
                     new_cat_id = cat_map_by_name.get(new_cat_name)
                     item_id = df.iloc[row_idx]["id"]
-                    item_desc = df.iloc[row_idx]["Descrição"]
 
                     if new_cat_id:
                         CategorizerService.reclassify_item(
@@ -89,5 +85,5 @@ def render_invoice_items_editor(db: Session, user_id: str, items_data: List[Dict
                         reclassified_count += 1
 
             if reclassified_count > 0:
-                st.success(f"✨ {reclassified_count} lançamento(s) reclassificado(s) com sucesso! Regra de aprendizado gravada para faturas futuras.")
+                st.success(f"{reclassified_count} lançamento(s) reclassificado(s) com sucesso. Regra gravada para faturas futuras.")
                 st.rerun()

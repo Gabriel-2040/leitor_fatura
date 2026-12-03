@@ -28,10 +28,10 @@
 ## [FRONTEND] Interface Streamlit & BI Interativo
 - [x] Criar folha de estilo customizada `assets/styles.css` (estilo Fintech Dark Mode, cards KPI, tipografia moderna)
 - [x] Desenvolver ponto de entrada principal `app.py` com gerenciamento de sessão, autenticação e layout
-- [x] Desenvolver página de upload de faturas (`pages/3_💳_Faturas_e_Upload.py`) com seletor de instituição e processamento
-- [x] Desenvolver página de BI com KPIs consolidados e gráficos Plotly (`pages/1_📊_Dashboard_BI.py`)
-- [x] Desenvolver página de Projeções Futuras (`pages/2_📈_Projecoes_Futuras.py`) com gráfico de fluxo de parcelas e tabela analítica
-- [x] Desenvolver página de Categorias e Regras (`pages/4_🏷️_Categorias_e_Regras.py`) com reclassificação via `st.data_editor` para aprendizado por reforço
+- [x] Desenvolver página de upload de faturas (`pages/3_Faturas_e_Upload.py`) com seletor de instituição e processamento
+- [x] Desenvolver página de BI com KPIs consolidados e gráficos Plotly (`pages/1_Dashboard_BI.py`)
+- [x] Desenvolver página de Projeções Futuras (`pages/2_Projecoes_Futuras.py`) com gráfico de fluxo de parcelas e tabela analítica
+- [x] Desenvolver página de Categorias e Regras (`pages/4_Categorias_e_Regras.py`) com reclassificação via `st.data_editor` para aprendizado por reforço
 - [x] Implementar componentes reutilizáveis em `src/ui/` (`charts.py`, `metrics.py`, `tables.py`)
 
 ## [QA] Testes & Qualidade

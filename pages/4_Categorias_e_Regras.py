@@ -2,9 +2,9 @@ from pathlib import Path
 import streamlit as st
 import pandas as pd
 
-st.set_page_config(page_title="Categorias & Aprendizado", layout="wide")
+st.set_page_config(page_title="Categorias & Aprendizado", page_icon="◆", layout="wide")
 
-# Aplica CSS
+# Aplica CSS Bauhaus
 css_path = Path(__file__).parent.parent / "assets" / "styles.css"
 if css_path.exists():
     with open(css_path, "r", encoding="utf-8") as f:
@@ -14,21 +14,30 @@ from src.core.database import SessionLocal
 from src.services.auth_service import AuthService
 from src.models.category import Category
 from src.models.categorization_rule import CategorizationRule
+from src.ui.metrics import render_bauhaus_header, render_section_title, render_info_banner
 
 db = SessionLocal()
 try:
     user = AuthService.get_or_create_default_user(db)
     user_id = user.id
 
-    st.title("Categorias & Aprendizado por Reforço")
-    st.caption("Gerencie as macrocategorias de gastos e visualize as regras de classificação aprendidas automaticamente pelo sistema.")
+    render_bauhaus_header(
+        index_label="04 // APRENDIZADO POR REFORÇO",
+        title="Categorias & Regras",
+        subtitle="Gerencie as macrocategorias de gastos e visualize as regras memorizadas automaticamente pelo sistema.",
+        shape="square",
+        color="yellow",
+    )
 
-    tab1, tab2 = st.tabs([" Regras Aprendidas do Usuário", " Macrocategorias do Sistema"])
+    tab1, tab2 = st.tabs(["Regras Aprendidas do Usuário", "Macrocategorias do Sistema"])
 
     # 1. Regras de Aprendizado
     with tab1:
-        st.markdown("### Padrões")
-        st.markdown("Cada vez que você reclassifica uma compra no Dashboard BI, o sistema memoriza o padrão do estabelecimento aqui, aplicando automaticamente nas próximas faturas.")
+        render_section_title("Padrões Memorizados", shape="diamond", color="yellow")
+        st.markdown(
+            "Cada vez que você reclassifica uma compra no Dashboard BI, o sistema memoriza o padrão "
+            "do estabelecimento aqui, aplicando automaticamente nas próximas faturas."
+        )
 
         user_rules = (
             db.query(CategorizationRule)
@@ -38,7 +47,10 @@ try:
         )
 
         if not user_rules:
-            st.info("Nenhuma regra personalizada aprendida ainda. Conforme você reclassificar lançamentos nas faturas, elas aparecerão aqui.")
+            render_info_banner(
+                "Nenhuma regra personalizada aprendida ainda. Conforme você reclassificar lançamentos nas faturas, elas aparecerão aqui.",
+                "info",
+            )
         else:
             rules_data = [
                 {
@@ -60,7 +72,7 @@ try:
                 del_rule_id = st.selectbox(
                     "Selecione a regra para remover:",
                     options=list(rule_options.keys()),
-                    format_func=lambda x: rule_options[x]
+                    format_func=lambda x: rule_options[x],
                 )
                 if st.button("Excluir Regra"):
                     rule_to_del = db.query(CategorizationRule).filter_by(id=del_rule_id, user_id=user_id).first()
@@ -71,7 +83,7 @@ try:
                         st.rerun()
 
         st.markdown("---")
-        st.markdown("#### Adicionar Regra")
+        render_section_title("Adicionar Regra Manualmente", shape="square", color="blue")
         categories = db.query(Category).order_by(Category.name.asc()).all()
         cat_choices = {c.id: c.name for c in categories}
 
@@ -93,14 +105,14 @@ try:
                     )
                     db.add(rule)
                     db.commit()
-                    st.success("Nova regra gravada com sucesso!")
+                    st.success("Nova regra gravada com sucesso.")
                     st.rerun()
                 else:
                     st.warning("Informe o termo ou estabelecimento.")
 
     # 2. Categorias Globais
     with tab2:
-        st.markdown("### Macrocategorias Padrão")
+        render_section_title("Macrocategorias Padrão", shape="circle", color="red")
         cats = db.query(Category).order_by(Category.name.asc()).all()
 
         cats_data = [

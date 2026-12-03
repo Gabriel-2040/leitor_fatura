@@ -2,9 +2,9 @@ from pathlib import Path
 import streamlit as st
 import pandas as pd
 
-st.set_page_config(page_title="Faturas & Upload",layout="wide")
+st.set_page_config(page_title="Faturas & Upload", page_icon="●", layout="wide")
 
-# Aplica CSS
+# Aplica CSS Bauhaus
 css_path = Path(__file__).parent.parent / "assets" / "styles.css"
 if css_path.exists():
     with open(css_path, "r", encoding="utf-8") as f:
@@ -14,20 +14,23 @@ from src.core.database import SessionLocal
 from src.services.auth_service import AuthService
 from src.services.invoice_service import InvoiceService
 from src.models.institution import Institution
-from src.models.invoice import Invoice
-from src.ui.metrics import render_info_banner
+from src.ui.metrics import render_bauhaus_header, render_section_title, render_info_banner
 
 db = SessionLocal()
 try:
     user = AuthService.get_or_create_default_user(db)
     user_id = user.id
 
-    st.title("Importação e Gestão de Faturas")
-    st.caption("Envie o arquivo PDF da fatura do seu cartão de crédito para extração automatizada e categorização.")
+    render_bauhaus_header(
+        index_label="02 // IMPORTAÇÃO DE PDF",
+        title="Importação e Gestão de Faturas",
+        subtitle="Envie o arquivo PDF da fatura do seu cartão de crédito para extração automatizada e categorização.",
+        shape="circle",
+        color="red",
+    )
 
-    # 1. Seção de Upload
-    st.markdown("### Upload de Nova Fatura")
-    
+    render_section_title("Upload de Nova Fatura", shape="circle", color="yellow")
+
     col1, col2 = st.columns([1, 2])
 
     institutions = db.query(Institution).all()
@@ -38,20 +41,20 @@ try:
             "Selecione a Instituição Emissora",
             options=list(inst_dict.keys()),
             format_func=lambda x: inst_dict[x],
-            help="O sistema aplicará o extrator especializado correspondente a este leiaute bancário."
+            help="O sistema aplicará o extrator especializado correspondente a este leiaute bancário.",
         )
 
         allow_overwrite = st.checkbox(
             "Sobrescrever se fatura do mesmo mês já existir",
             value=False,
-            help="Ative caso esteja reimportando uma fatura corrigida ou atualizada."
+            help="Ative caso esteja reimportando uma fatura corrigida ou atualizada.",
         )
 
     with col2:
         uploaded_file = st.file_uploader(
             "Selecione ou arraste o arquivo PDF da fatura",
             type=["pdf"],
-            help="Aceita apenas arquivos no formato PDF nativo do banco."
+            help="Aceita apenas arquivos no formato PDF nativo do banco.",
         )
 
     if uploaded_file is not None:
@@ -69,27 +72,26 @@ try:
                         allow_overwrite=allow_overwrite,
                     )
 
-                    st.success(
-                        f"**Fatura processada com sucesso!**<br>"
-                        f"Emissor: **{invoice.institution.name}** | "
-                        f"Referência: **{invoice.reference_month:02d}/{invoice.reference_year}** | "
-                        f"Total: **R$ {invoice.total_amount:,.2f}** | "
-                        f"Lançamentos: **{len(invoice.items)} itens extraídos**."
+                    render_info_banner(
+                        f"<strong>Fatura processada com sucesso.</strong><br>"
+                        f"Emissor: <b>{invoice.institution.name}</b> | "
+                        f"Referência: <b>{invoice.reference_month:02d}/{invoice.reference_year}</b> | "
+                        f"Total: <b>R$ {invoice.total_amount:,.2f}</b> | "
+                        f"Lançamentos: <b>{len(invoice.items)} itens extraídos</b>.",
+                        "success",
                     )
-                    st.balloons()
                 except ValueError as ve:
-                    st.error(f"**Atenção:** {str(ve)}")
+                    st.error(f"Atenção: {str(ve)}")
                 except Exception as e:
-                    st.error(f"**Erro no processamento:** {str(e)}")
+                    st.error(f"Erro no processamento: {str(e)}")
 
     st.markdown("---")
 
-    # 2. Histórico de Faturas Importadas
-    st.markdown("### Faturas Já Cadastradas")
+    render_section_title("Faturas Já Cadastradas", shape="square", color="blue")
     existing_invoices = InvoiceService.list_invoices(db, user_id=user_id)
 
     if not existing_invoices:
-        st.info("Nenhuma fatura cadastrada até o momento.")
+        render_info_banner("Nenhuma fatura cadastrada até o momento.", "info")
     else:
         invoices_table = []
         for inv in existing_invoices:
@@ -107,10 +109,16 @@ try:
         df_inv = pd.DataFrame(invoices_table)
         st.dataframe(df_inv.drop(columns=["ID"]), use_container_width=True, hide_index=True)
 
-        # Ações de exclusão com confirmação
-        with st.expander("🗑️ Gerenciar / Excluir Fatura"):
-            del_options = {inv.id: f"{inv.institution.name} • {inv.reference_month:02d}/{inv.reference_year} (R$ {inv.total_amount:,.2f})" for inv in existing_invoices}
-            selected_to_delete = st.selectbox("Escolha a fatura que deseja excluir:", options=list(del_options.keys()), format_func=lambda x: del_options[x])
+        with st.expander("Gerenciar / Excluir Fatura"):
+            del_options = {
+                inv.id: f"{inv.institution.name} • {inv.reference_month:02d}/{inv.reference_year} (R$ {inv.total_amount:,.2f})"
+                for inv in existing_invoices
+            }
+            selected_to_delete = st.selectbox(
+                "Escolha a fatura que deseja excluir:",
+                options=list(del_options.keys()),
+                format_func=lambda x: del_options[x],
+            )
 
             if st.button("Confirmar Exclusão da Fatura", type="secondary"):
                 if InvoiceService.delete_invoice(db, user_id, selected_to_delete):

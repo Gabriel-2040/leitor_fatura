@@ -103,10 +103,10 @@ uv run python tests/test_backend_services.py
 │   └── TASKS.md                # Quadro de tarefas e progresso
 ├── migrations/                 # Migrações versionadas do Alembic
 ├── pages/                      # Telas da aplicação Streamlit
-│   ├── 1_📊_Dashboard_BI.py
-│   ├── 2_📈_Projecoes_Futuras.py
-│   ├── 3_💳_Faturas_e_Upload.py
-│   └── 4_🏷️_Categorias_e_Regras.py
+│   ├── 1_Dashboard_BI.py
+│   ├── 2_Projecoes_Futuras.py
+│   ├── 3_Faturas_e_Upload.py
+│   └── 4_Categorias_e_Regras.py
 ├── src/                        # Núcleo de domínio desacoplado
 │   ├── core/                   # Banco de dados e configurações
 │   ├── models/                 # Modelos ORM (User, Invoice, Item, etc.)

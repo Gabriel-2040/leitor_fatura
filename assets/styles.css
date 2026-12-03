@@ -1,20 +1,30 @@
 /* ==========================================================================
-   Executive Monochrome Slate - CSS Customizado para Streamlit
-   Tonalidades sóbrias em escala de cinzas com alto contraste e legibilidade
+   Bauhaus Geometric System - CSS Customizado Global para Streamlit
+   Paleta: Preto (#000000), Amarelo (#eee41f), Vermelho (#e1251b), Azul (#005eb8)
    ========================================================================== */
 
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200');
 
-/* Regras Globais de Tipografia (Sem sobrescrever fontes de ícones) */
-html, body, .stApp {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background-color: #161618 !important;
-    color: #b7b7bf !important;
+/* Regras Globais de Tipografia e Fundo Preto Puro */
+html, body, .stApp,
+[data-testid="stAppViewContainer"],
+[data-testid="stMain"],
+[data-testid="stHeader"] {
+    font-family: 'Jost', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background-color: #000000 !important;
+    color: #f5f5f0 !important;
+}
+
+.block-container {
+    padding-top: 2.2rem !important;
+    padding-bottom: 2rem !important;
+    max-width: 1440px !important;
 }
 
 /* ==========================================================================
-   PRESERVAÇÃO ESTRITA DE ÍCONES (Evita que ligaduras como 'arrow_down' virem texto)
+   PRESERVAÇÃO ESTRITA DE ÍCONES NATIVOS DO STREAMLIT
    ========================================================================== */
 [data-testid*="Icon"],
 [data-testid="stIconMaterial"],
@@ -41,234 +51,390 @@ html, body, .stApp {
     overflow: hidden !important;
 }
 
-/* Sidebar: Cinza Carvão Neutro com Separação Elegante */
+/* ==========================================================================
+   Sidebar Bauhaus (Preto Estrutural com Separação Geométrica)
+   ========================================================================== */
 [data-testid="stSidebar"] {
-    background-color: #1e1e22 !important;
-    border-right: 1px solid #2e2e34 !important;
+    background-color: #09090b !important;
+    border-right: 2px solid #262626 !important;
 }
 
-[data-testid="stSidebar"] p, 
-[data-testid="stSidebar"] span, 
-[data-testid="stSidebar"] label {
-    color: #9a9aa1 !important;
+[data-testid="stSidebar"] p,
+[data-testid="stSidebar"] span,
+[data-testid="stSidebar"] label,
+[data-testid="stSidebar"] a {
+    color: #e4e4e7 !important;
+    font-family: 'Jost', 'Inter', sans-serif !important;
 }
 
-[data-testid="stSidebar"] h1, 
-[data-testid="stSidebar"] h2, 
+[data-testid="stSidebar"] h1,
+[data-testid="stSidebar"] h2,
 [data-testid="stSidebar"] h3 {
-    color: #fafafa !important;
+    color: #eee41f !important;
+    letter-spacing: 0.06em !important;
+    text-transform: uppercase !important;
 }
 
-/* Títulos Globais: Letras Claras com Destaque Nítido */
+[data-testid="stSidebarNavLink"] {
+    border-radius: 0 !important;
+    border-left: 3px solid transparent;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+[data-testid="stSidebarNavLink"]:hover,
+[data-testid="stSidebarNavLink"][aria-current="page"] {
+    background-color: #141418 !important;
+    border-left: 3px solid #eee41f !important;
+}
+
+/* ==========================================================================
+   Tipografia Global Bauhaus
+   ========================================================================== */
 h1, h2, h3, h4, h5, h6 {
-    color: #fafafa !important;
-    font-weight: 700 !important;
-    letter-spacing: -0.02em !important;
+    font-family: 'Jost', 'Inter', sans-serif !important;
+    color: #ffffff !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.01em !important;
 }
 
 p, span, li {
-    color: #bab1bb;
+    color: #f5f5f0;
 }
 
-/* Legendas e Textos Secundários */
 small, .stCaption, [data-testid="stCaptionContainer"] {
     color: #a1a1aa !important;
-    font-size: 0.85rem !important;
+    font-size: 0.86rem !important;
 }
 
-/* Labels de Formulários e Inputs (Sempre Claras e Visíveis) */
 label, [data-testid="stWidgetLabel"], [data-testid="stWidgetLabel"] * {
-    color: #f4f4f5 !important;
-    font-weight: 500 !important;
-    font-size: 0.9rem !important;
+    color: #f5f5f0 !important;
+    font-weight: 600 !important;
+    font-size: 0.88rem !important;
+    letter-spacing: 0.03em !important;
 }
 
-/* Linhas Divisórias Discretas */
 hr {
     border: 0 !important;
-    border-top: 1px solid #2e2e34 !important;
+    border-top: 2px solid #262626 !important;
     margin: 1.5rem 0 !important;
 }
 
 /* ==========================================================================
-   Cards de KPI (Indicadores BI) - Escala de Cinzas Executiva
+   Formas Geométricas Bauhaus Reutilizáveis (Ícones sem Emoji)
+   ========================================================================== */
+.bh-shape {
+    display: inline-block;
+    flex-shrink: 0;
+    vertical-align: middle;
+}
+
+.bh-circle {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+}
+
+.bh-square {
+    width: 14px;
+    height: 14px;
+    border-radius: 0;
+}
+
+.bh-diamond {
+    width: 11px;
+    height: 11px;
+    transform: rotate(45deg);
+    margin: 0 2px;
+}
+
+.bh-triangle {
+    width: 0;
+    height: 0;
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-bottom: 14px solid currentColor;
+}
+
+.bh-yellow { background-color: #eee41f; color: #eee41f; }
+.bh-red { background-color: #e1251b; color: #e1251b; }
+.bh-blue { background-color: #005eb8; color: #005eb8; }
+.bh-black { background-color: #000000; color: #000000; }
+.bh-white { background-color: #ffffff; color: #ffffff; }
+
+.bh-triangle.bh-yellow,
+.bh-triangle.bh-red,
+.bh-triangle.bh-blue,
+.bh-triangle.bh-black,
+.bh-triangle.bh-white {
+    background-color: transparent !important;
+}
+
+/* ==========================================================================
+   Cabeçalhos de Página e Seção dos Painéis Internos
+   ========================================================================== */
+.bauhaus-page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding-bottom: 18px;
+    margin-bottom: 22px;
+    border-bottom: 2px solid #eee41f;
+    font-family: 'Jost', 'Inter', sans-serif;
+}
+
+.bauhaus-page-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #eee41f !important;
+    margin-bottom: 6px;
+}
+
+.bauhaus-page-title {
+    font-size: clamp(1.75rem, 2.8vw, 2.5rem) !important;
+    font-weight: 800 !important;
+    text-transform: uppercase;
+    letter-spacing: -0.01em !important;
+    color: #ffffff !important;
+    margin: 0 !important;
+    line-height: 1.08 !important;
+}
+
+.bauhaus-page-sub {
+    color: #a1a1aa !important;
+    font-size: 0.95rem;
+    margin: 6px 0 0 0;
+}
+
+.bauhaus-nav-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #eee41f !important;
+    color: #000000 !important;
+    text-decoration: none !important;
+    font-weight: 800 !important;
+    font-size: 0.8rem !important;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 8px 14px;
+    border: 2px solid #eee41f;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.bauhaus-nav-back:hover {
+    background-color: #000000 !important;
+    color: #eee41f !important;
+}
+
+.bauhaus-section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Jost', 'Inter', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #ffffff !important;
+    margin: 8px 0 12px 0;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #262626;
+}
+
+/* ==========================================================================
+   Cards de KPI Executivos (Estilo Bauhaus - Cantos Retos 0px)
    ========================================================================== */
 .kpi-card {
-    background-color: #222226;
-    border: 1px solid #323238;
-    border-radius: 10px;
-    padding: 16px 18px;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
-    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    background-color: #0d0d10;
+    border: 1px solid #262626;
+    border-top: 4px solid #eee41f;
+    border-radius: 0 !important;
+    padding: 18px 20px;
+    transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
     margin-bottom: 12px;
-    min-height: 125px;
+    min-height: 132px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
 }
 
 .kpi-card:hover {
-    transform: translateY(-2px);
-    border-color: #52525b;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+    transform: translate(-2px, -2px);
+    border-color: #eee41f;
+    box-shadow: 4px 4px 0px #eee41f;
 }
 
-.kpi-title {
-    font-size: 0.8rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: #434346;
+.kpi-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
     margin-bottom: 8px;
 }
 
-.kpi-value {
-    font-size: 1.85rem;
+.kpi-title {
+    font-family: 'Jost', 'Inter', sans-serif;
+    font-size: 0.78rem;
     font-weight: 700;
-    color: #ffffff;
-    line-height: 1.2;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #a1a1aa !important;
+}
+
+.kpi-value {
+    font-family: 'Jost', 'Inter', sans-serif;
+    font-size: 1.9rem;
+    font-weight: 800;
+    color: #ffffff !important;
+    line-height: 1.15;
+    font-variant-numeric: tabular-nums;
 }
 
 .kpi-subtext {
     font-size: 0.82rem;
     margin-top: 8px;
-    font-weight: 500;
+    font-weight: 600;
 }
 
-/* Indicadores de Tendência (Sóbrios) */
 .kpi-up {
-    color: #f87171;
+    color: #e1251b !important; /* Vermelho Bauhaus */
 }
 
 .kpi-down {
-    color: #34d399;
+    color: #22c55e !important;
 }
 
 .kpi-neutral {
-    color: #94a3b8;
+    color: #a1a1aa !important;
 }
 
 /* ==========================================================================
-   Caixas de Mensagens, Avisos e Alertas
+   Caixas de Mensagens, Avisos e Alertas (Cantos Retos Bauhaus)
    ========================================================================== */
-.info-box {
-    background-color: #222226;
-    border-left: 4px solid #71717a;
-    border-radius: 6px;
+.info-box, .success-box, .warning-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background-color: #0d0d10;
+    border-radius: 0 !important;
     padding: 14px 18px;
     margin-bottom: 16px;
-    color: #434346;
     font-size: 0.92rem;
-    border-top: 1px solid #2e2e34;
-    border-right: 1px solid #2e2e34;
-    border-bottom: 1px solid #2e2e34;
+    border-top: 1px solid #262626;
+    border-right: 1px solid #262626;
+    border-bottom: 1px solid #262626;
+    color: #f5f5f0 !important;
+}
+
+.info-box {
+    border-left: 5px solid #005eb8;
 }
 
 .success-box {
-    background-color: #1a2420;
-    border-left: 4px solid #10b981;
-    border-radius: 6px;
-    padding: 14px 18px;
-    margin-bottom: 16px;
-    color: #d1fae5;
-    font-size: 0.92rem;
+    border-left: 5px solid #22c55e;
 }
 
 .warning-box {
-    background-color: #26221c;
-    border-left: 4px solid #f59e0b;
-    border-radius: 6px;
-    padding: 14px 18px;
-    margin-bottom: 16px;
-    color: #fef3c7;
-    font-size: 0.92rem;
+    border-left: 5px solid #eee41f;
 }
 
 /* ==========================================================================
-   Botões Modernos em Escala de Cinza
+   Botões Bauhaus (Cantos 0px, Contraste Preto/Amarelo)
    ========================================================================== */
 .stButton>button {
-    background-color: #2e2e34 !important;
-    color: #fafafa !important;
-    border: 1px solid #44444c !important;
-    border-radius: 8px !important;
-    font-weight: 600 !important;
+    background-color: #0d0d10 !important;
+    color: #eee41f !important;
+    border: 2px solid #eee41f !important;
+    border-radius: 0 !important;
+    font-family: 'Jost', 'Inter', sans-serif !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.06em !important;
+    text-transform: uppercase !important;
     padding: 8px 18px !important;
-    transition: all 0.2s ease !important;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25) !important;
+    transition: all 0.15s ease !important;
 }
 
 .stButton>button:hover {
-    background-color: #3e3e46 !important;
-    border-color: #71717a !important;
-    color: #ffffff !important;
-    transform: translateY(-1px) !important;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35) !important;
+    background-color: #eee41f !important;
+    color: #000000 !important;
+    transform: translate(-2px, -2px) !important;
+    box-shadow: 4px 4px 0px #ffffff !important;
 }
 
-/* Botão Primário com Destaque Elegante */
 .stButton>button[kind="primary"] {
-    background-color: #3f3f46 !important;
-    border-color: #52525b !important;
-    color: #ffffff !important;
+    background-color: #eee41f !important;
+    border: 2px solid #eee41f !important;
+    color: #000000 !important;
 }
 
 .stButton>button[kind="primary"]:hover {
-    background-color: #52525b !important;
-    border-color: #71717a !important;
+    background-color: #ffffff !important;
+    border-color: #ffffff !important;
+    color: #000000 !important;
+    box-shadow: 4px 4px 0px #eee41f !important;
 }
 
 /* ==========================================================================
-   Campos de Seleção, Inputs e Upload (Contraste Perfeito)
+   Inputs, Selects, Upload, Tabelas, Abas e Expanders (0px Retos)
    ========================================================================== */
 [data-baseweb="select"] > div,
 [data-baseweb="input"] > div {
-    background-color: #222226 !important;
-    border: 1px solid #36363d !important;
-    border-radius: 8px !important;
-    color: #fafafa !important;
+    background-color: #0d0d10 !important;
+    border: 1px solid #3f3f46 !important;
+    border-radius: 0 !important;
+    color: #f5f5f0 !important;
 }
 
 [data-baseweb="select"] > div:hover,
-[data-baseweb="input"] > div:hover {
-    border-color: #52525b !important;
+[data-baseweb="input"] > div:hover,
+[data-baseweb="select"] > div:focus-within,
+[data-baseweb="input"] > div:focus-within {
+    border-color: #eee41f !important;
 }
 
 [data-baseweb="popover"], [data-baseweb="menu"] {
-    background-color: #222226 !important;
-    border: 1px solid #36363d !important;
+    background-color: #0d0d10 !important;
+    border: 1px solid #eee41f !important;
+    border-radius: 0 !important;
 }
 
 [data-baseweb="menu"] li {
-    color: #f4f4f5 !important;
+    color: #f5f5f0 !important;
 }
 
 [data-baseweb="menu"] li:hover {
-    background-color: #2e2e34 !important;
+    background-color: #eee41f !important;
+    color: #000000 !important;
 }
 
 /* Upload de Arquivos */
 [data-testid="stFileUploader"] {
-    background-color: #202024 !important;
-    border: 2px dashed #3a3a42 !important;
-    border-radius: 10px !important;
+    background-color: #0d0d10 !important;
+    border: 2px dashed #eee41f !important;
+    border-radius: 0 !important;
     padding: 20px !important;
-    transition: border-color 0.2s ease !important;
+    transition: background-color 0.2s ease !important;
 }
 
 [data-testid="stFileUploader"]:hover {
-    border-color: #71717a !important;
+    background-color: #141418 !important;
 }
 
 [data-testid="stFileUploader"] * {
-    color: #434346 !important;
+    color: #f5f5f0 !important;
 }
 
 /* Tabelas e Dataframes */
 [data-testid="stDataFrame"], [data-testid="stTable"] {
-    background-color: #1a1a1d !important;
-    border: 1px solid #2e2e34 !important;
-    border-radius: 8px !important;
+    background-color: #0d0d10 !important;
+    border: 1px solid #262626 !important;
+    border-radius: 0 !important;
     margin-bottom: 1rem !important;
     position: relative !important;
 }
@@ -277,31 +443,39 @@ hr {
 .stTabs [data-baseweb="tab-list"] {
     gap: 8px;
     background-color: transparent;
-    border-bottom: 1px solid #2e2e34;
+    border-bottom: 2px solid #262626;
 }
 
 .stTabs [data-baseweb="tab"] {
-    background-color: transparent;
-    color: #434346 !important;
-    border-radius: 6px 6px 0 0;
-    padding: 8px 16px;
-    font-weight: 500;
+    background-color: #0d0d10;
+    color: #a1a1aa !important;
+    border: 1px solid #262626;
+    border-bottom: none;
+    border-radius: 0 !important;
+    padding: 10px 18px;
+    font-family: 'Jost', 'Inter', sans-serif !important;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
 }
 
 .stTabs [aria-selected="true"] {
-    background-color: #222226 !important;
-    color: #ffffff !important;
-    border-bottom: 2px solid #434346 !important;
-    font-weight: 600 !important;
+    background-color: #eee41f !important;
+    color: #000000 !important;
+    border-color: #eee41f !important;
+    font-weight: 800 !important;
 }
 
-/* ==========================================================================
-   Expanders com Isolamento de Ícone Toggle e Tipografia Limpa
-   ========================================================================== */
+.stTabs [aria-selected="true"] p {
+    color: #000000 !important;
+}
+
+/* Expanders */
 [data-testid="stExpander"] {
-    background-color: #202024 !important;
-    border: 1px solid #2e2e34 !important;
-    border-radius: 8px !important;
+    background-color: #0d0d10 !important;
+    border: 1px solid #262626 !important;
+    border-left: 4px solid #e1251b !important;
+    border-radius: 0 !important;
     margin-top: 1.25rem !important;
     margin-bottom: 1rem !important;
     clear: both !important;
@@ -311,8 +485,8 @@ hr {
 }
 
 [data-testid="stExpander"] summary {
-    color: #f4f4f5 !important;
-    font-weight: 600 !important;
+    color: #f5f5f0 !important;
+    font-weight: 700 !important;
     padding: 12px 16px !important;
     cursor: pointer !important;
     display: flex !important;
@@ -322,7 +496,7 @@ hr {
 
 [data-testid="stExpander"] summary p {
     margin: 0 !important;
-    color: #f4f4f5 !important;
+    color: #f5f5f0 !important;
     display: inline-block !important;
     flex-grow: 1 !important;
 }
@@ -330,4 +504,266 @@ hr {
 [data-testid="stExpanderToggleIcon"] {
     margin-right: 6px !important;
     flex-shrink: 0 !important;
+}
+
+/* ==========================================================================
+   Tela Inicial Bauhaus (2/3 + 1/3 Retângulos #eee41f sobre Fundo #000000)
+   ========================================================================== */
+.bauhaus-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 0 18px 0;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #262626;
+    font-family: 'Jost', 'Inter', sans-serif;
+}
+
+.bauhaus-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #eee41f !important;
+}
+
+.bauhaus-brand-mark {
+    width: 16px;
+    height: 16px;
+    background-color: #eee41f;
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+.bauhaus-meta {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #a1a1aa !important;
+}
+
+.bauhaus-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+    min-height: 74vh;
+    width: 100%;
+    align-items: stretch;
+}
+
+.bauhaus-side-stack {
+    display: grid;
+    grid-template-rows: repeat(3, 1fr);
+    gap: 20px;
+    height: 100%;
+}
+
+.bauhaus-card {
+    background-color: #eee41f !important;
+    color: #000000 !important;
+    border-radius: 0 !important;
+    border: 2px solid #eee41f;
+    padding: 28px 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-sizing: border-box;
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+    font-family: 'Jost', 'Inter', sans-serif !important;
+}
+
+.bauhaus-card:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 6px 6px 0px #ffffff;
+}
+
+.bauhaus-card-mini {
+    padding: 22px 24px;
+}
+
+.bauhaus-card *,
+.bauhaus-card h1,
+.bauhaus-card h2,
+.bauhaus-card h3,
+.bauhaus-card p,
+.bauhaus-card span,
+.bauhaus-card div {
+    color: #000000 !important;
+    font-family: 'Jost', 'Inter', sans-serif !important;
+}
+
+.bauhaus-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 14px;
+    border-bottom: 2px solid #000000;
+    margin-bottom: 18px;
+}
+
+.bauhaus-card-mini .bauhaus-card-header {
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+}
+
+.bauhaus-index {
+    font-size: 0.85rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.bauhaus-shapes {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.shape-circle {
+    width: 14px;
+    height: 14px;
+    background-color: #000000;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.shape-square {
+    width: 14px;
+    height: 14px;
+    background-color: #000000;
+    display: inline-block;
+}
+
+.shape-triangle {
+    width: 0;
+    height: 0;
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-bottom: 14px solid #000000;
+    display: inline-block;
+}
+
+.bauhaus-main-title {
+    font-size: clamp(2rem, 3.4vw, 3.1rem) !important;
+    font-weight: 800 !important;
+    line-height: 1.04 !important;
+    letter-spacing: -0.02em !important;
+    text-transform: uppercase;
+    margin: 0 0 14px 0 !important;
+}
+
+.bauhaus-main-desc {
+    font-size: 1.05rem !important;
+    font-weight: 500 !important;
+    line-height: 1.45 !important;
+    max-width: 56ch;
+    margin: 0 0 24px 0 !important;
+}
+
+.bauhaus-mini-title {
+    font-size: 1.35rem !important;
+    font-weight: 800 !important;
+    line-height: 1.12 !important;
+    letter-spacing: 0.01em !important;
+    text-transform: uppercase;
+    margin: 0 0 6px 0 !important;
+}
+
+.bauhaus-mini-desc {
+    font-size: 0.92rem !important;
+    font-weight: 500 !important;
+    line-height: 1.35 !important;
+    margin: 0 0 12px 0 !important;
+}
+
+.bauhaus-metrics-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    border-top: 2px solid #000000;
+    border-bottom: 2px solid #000000;
+    padding: 16px 0;
+    margin: 8px 0 22px 0;
+}
+
+.bauhaus-metric-label {
+    font-size: 0.72rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.bauhaus-metric-value {
+    font-size: 1.45rem !important;
+    font-weight: 800 !important;
+    line-height: 1.15;
+    font-variant-numeric: tabular-nums;
+}
+
+.bauhaus-metric-sub {
+    font-size: 0.78rem !important;
+    font-weight: 600 !important;
+    margin-top: 2px;
+}
+
+.bauhaus-links-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    margin-top: auto;
+}
+
+.bauhaus-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #000000 !important;
+    text-decoration: none !important;
+    font-weight: 800 !important;
+    font-size: 0.86rem !important;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border-bottom: 2px solid #000000;
+    padding-bottom: 2px;
+    transition: padding-left 0.15s ease, opacity 0.15s ease;
+}
+
+.bauhaus-link:hover {
+    padding-left: 6px;
+    opacity: 0.75;
+}
+
+.bauhaus-link-primary {
+    border: 2px solid #000000;
+    padding: 10px 18px;
+}
+
+.bauhaus-link-primary:hover {
+    padding-left: 22px;
+    background-color: #000000 !important;
+    color: #eee41f !important;
+    opacity: 1;
+}
+
+.bauhaus-link-primary:hover span {
+    color: #eee41f !important;
+}
+
+@media (max-width: 960px) {
+    .bauhaus-grid {
+        grid-template-columns: 1fr;
+        min-height: auto;
+    }
+    .bauhaus-side-stack {
+        grid-template-rows: auto;
+    }
+    .bauhaus-metrics-row {
+        grid-template-columns: 1fr;
+    }
 }
