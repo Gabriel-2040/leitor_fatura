@@ -1,11 +1,11 @@
 ## Teste em andamento usando o antigravity como parceiro para desenvolvimento de bi com uso de css para melhor visualização dos estilos do streamlit.
-# 💳 Inteligência Financeira Pessoal (Leitor de Faturas & BI)
+# Inteligência Financeira Pessoal (Leitor de Faturas & BI)
 
 > Aplicativo de inteligência financeira pessoal que transforma faturas de cartão de crédito em um painel BI analítico com **projeções preditivas de gastos futuros** (baseadas em parcelamentos ativos) e **categorização contínua com aprendizado por reforço**.
 
 ---
 
-## 🚀 Principais Funcionalidades
+## Principais Funcionalidades
 
 1. **Extratores Especializados por Emissor:**
    - Suporte nativo para faturas em PDF de **Nubank**, **Itaú**, **Bradesco** e **Caixa Econômica Federal**.
@@ -32,7 +32,7 @@
 
 ---
 
-## 🛠️ Stack Tecnológica
+## Stack Tecnológica
 
 - **Linguagem & Backend:** Python 3.11+ com gerenciamento via `uv` (SQLAlchemy 2.0, Alembic, Pydantic v2, Passlib/Bcrypt)
 - **Extração de PDF:** `pdfplumber` e `pypdf`
@@ -41,7 +41,7 @@
 
 ---
 
-## ⚡ Como Executar
+## Como Executar
 
 ### Opção 1: Execução Local Direta (Recomendado)
 
@@ -77,7 +77,7 @@ docker compose down
 
 ---
 
-## 🧪 Executando os Testes Automatizados
+## Executando os Testes Automatizados
 
 O projeto possui suíte completa de testes de QA cobrindo todos os critérios de aceite do PRD:
 
@@ -92,7 +92,7 @@ uv run python tests/test_backend_services.py
 
 ---
 
-## 📂 Estrutura do Repositório
+## Estrutura do Repositório
 
 ```text
 ├── assets/
