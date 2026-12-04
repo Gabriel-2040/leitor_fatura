@@ -18,7 +18,7 @@ html, body, .stApp,
 }
 
 .block-container {
-    padding-top: 2.2rem !important;
+    padding-top: 3.5rem !important;
     padding-bottom: 2rem !important;
     max-width: 1440px !important;
 }
@@ -97,7 +97,7 @@ h1, h2, h3, h4, h5, h6 {
     letter-spacing: -0.01em !important;
 }
 
-p, span, li {
+p, li, span:not(.bauhaus-nav-back span):not(.bauhaus-link span) {
     color: #f5f5f0;
 }
 
@@ -178,6 +178,7 @@ hr {
     align-items: flex-end;
     flex-wrap: wrap;
     gap: 16px;
+    padding-top: 24px; /* Evita que o topo seja cortado pelo header do Streamlit */
     padding-bottom: 18px;
     margin-bottom: 22px;
     border-bottom: 2px solid #eee41f;
@@ -212,7 +213,11 @@ hr {
     margin: 6px 0 0 0;
 }
 
-.bauhaus-nav-back {
+/* Estado normal: fundo amarelo, texto e filhos pretos */
+div[data-testid="stMarkdownContainer"] a.bauhaus-nav-back,
+a.bauhaus-nav-back,
+a.bauhaus-nav-back:link,
+a.bauhaus-nav-back:visited {
     display: inline-flex;
     align-items: center;
     gap: 8px;
@@ -228,8 +233,27 @@ hr {
     transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-.bauhaus-nav-back:hover {
+div[data-testid="stMarkdownContainer"] a.bauhaus-nav-back *,
+a.bauhaus-nav-back *,
+a.bauhaus-nav-back:link *,
+a.bauhaus-nav-back:visited * {
+    color: #000000 !important;
+}
+
+/* Estado hover: fundo preto, texto e filhos amarelos */
+div[data-testid="stMarkdownContainer"] a.bauhaus-nav-back:hover,
+a.bauhaus-nav-back:hover,
+a.bauhaus-nav-back:focus,
+a.bauhaus-nav-back:active {
     background-color: #000000 !important;
+    color: #eee41f !important;
+    border-color: #eee41f !important;
+}
+
+div[data-testid="stMarkdownContainer"] a.bauhaus-nav-back:hover *,
+a.bauhaus-nav-back:hover *,
+a.bauhaus-nav-back:focus *,
+a.bauhaus-nav-back:active * {
     color: #eee41f !important;
 }
 
@@ -247,7 +271,6 @@ hr {
     padding-bottom: 6px;
     border-bottom: 1px solid #262626;
 }
-
 /* ==========================================================================
    Cards de KPI Executivos (Estilo Bauhaus - Cantos Retos 0px)
    ========================================================================== */
@@ -347,9 +370,15 @@ hr {
 /* ==========================================================================
    Botões Bauhaus (Cantos 0px, Contraste Preto/Amarelo)
    ========================================================================== */
-.stButton>button {
+/* Botão Secundário (Padrão) */
+.stButton>button,
+.stButton>button p,
+.stButton>button span {
     background-color: #0d0d10 !important;
     color: #eee41f !important;
+}
+
+.stButton>button {
     border: 2px solid #eee41f !important;
     border-radius: 0 !important;
     font-family: 'Jost', 'Inter', sans-serif !important;
@@ -360,23 +389,39 @@ hr {
     transition: all 0.15s ease !important;
 }
 
-.stButton>button:hover {
+.stButton>button:hover,
+.stButton>button:hover p,
+.stButton>button:hover span {
     background-color: #eee41f !important;
     color: #000000 !important;
+}
+
+.stButton>button:hover {
     transform: translate(-2px, -2px) !important;
     box-shadow: 4px 4px 0px #ffffff !important;
 }
 
-.stButton>button[kind="primary"] {
+/* Botão Primário (Fundo Amarelo, Texto Preto) */
+.stButton>button[kind="primary"],
+.stButton>button[kind="primary"] p,
+.stButton>button[kind="primary"] span {
     background-color: #eee41f !important;
+    color: #000000 !important;
+}
+
+.stButton>button[kind="primary"] {
     border: 2px solid #eee41f !important;
+}
+
+.stButton>button[kind="primary"]:hover,
+.stButton>button[kind="primary"]:hover p,
+.stButton>button[kind="primary"]:hover span {
+    background-color: #ffffff !important;
     color: #000000 !important;
 }
 
 .stButton>button[kind="primary"]:hover {
-    background-color: #ffffff !important;
     border-color: #ffffff !important;
-    color: #000000 !important;
     box-shadow: 4px 4px 0px #eee41f !important;
 }
 
@@ -731,7 +776,7 @@ hr {
     text-transform: uppercase;
     border-bottom: 2px solid #000000;
     padding-bottom: 2px;
-    transition: padding-left 0.15s ease, opacity 0.15s ease;
+    transition: padding-left 0.15s ease, background-color 0.15s ease, color 0.15s ease;
 }
 
 .bauhaus-link:hover {
@@ -744,15 +789,29 @@ hr {
     padding: 10px 18px;
 }
 
+/* Especificidade maior que .bauhaus-card * e que o CSS nativo do Streamlit */
+.bauhaus-card a.bauhaus-link.bauhaus-link-primary:hover,
+.bauhaus-card a.bauhaus-link.bauhaus-link-primary:focus,
+a.bauhaus-link.bauhaus-link-primary:hover,
+a.bauhaus-link.bauhaus-link-primary:focus {
+    padding-left: 22px;
+    background-color: #000000 !important;
+    color: #eee41f !important;
+    opacity: 1 !important;
+}
+
+.bauhaus-card a.bauhaus-link.bauhaus-link-primary:hover span,
+.bauhaus-card a.bauhaus-link.bauhaus-link-primary:focus span,
+a.bauhaus-link.bauhaus-link-primary:hover span,
+a.bauhaus-link.bauhaus-link-primary:focus span {
+    color: #eee41f !important;
+}
+
 .bauhaus-link-primary:hover {
     padding-left: 22px;
     background-color: #000000 !important;
     color: #eee41f !important;
-    opacity: 1;
-}
-
-.bauhaus-link-primary:hover span {
-    color: #eee41f !important;
+    opacity: 1!important;
 }
 
 @media (max-width: 960px) {
