@@ -163,6 +163,9 @@ bauhaus_home_html = f"""
                 <a href="/Faturas_e_Upload" target="_self" class="bauhaus-link">
                     Importar fatura PDF →
                 </a>
+                <a href="/Recategorizar_Fatura" target="_self" class="bauhaus-link">
+                    Recategorizar fatura →
+                </a>
             </div>
         </div>
 

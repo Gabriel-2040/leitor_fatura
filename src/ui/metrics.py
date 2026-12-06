@@ -53,7 +53,7 @@ def render_bauhaus_header(
         </div>
         <a href="/" target="_self" class="bauhaus-nav-back">
             <span>←</span>
-            <span>Início</span>
+            <span>Home</span>
         </a>
     </div>
     """

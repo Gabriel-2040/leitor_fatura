@@ -1,8 +1,9 @@
 import re
-from typing import Optional, Dict
+from typing import Optional, Dict, List
 from sqlalchemy.orm import Session
 from src.models.category import Category
 from src.models.categorization_rule import CategorizationRule
+from src.models.invoice import Invoice
 from src.models.invoice_item import InvoiceItem
 
 # Dicionário Léxico Padrão de Mercado
@@ -103,6 +104,38 @@ class CategorizerService:
         return cls.get_default_category(db)
 
     @classmethod
+    def _upsert_user_rule(cls, db: Session, user_id: str, description: str, category_id: str) -> None:
+        """Cria ou atualiza regra personalizada de reforço a partir da descrição do item."""
+        clean_pattern = re.sub(r"[\d\.\-\*/]+", " ", description).strip()
+        if not clean_pattern:
+            clean_pattern = description.strip()
+
+        clean_pattern = clean_pattern.upper()
+        if not clean_pattern:
+            return
+
+        existing_rule = (
+            db.query(CategorizationRule)
+            .filter(
+                CategorizationRule.user_id == user_id,
+                CategorizationRule.pattern == clean_pattern,
+            )
+            .first()
+        )
+
+        if existing_rule:
+            existing_rule.category_id = category_id
+        else:
+            rule = CategorizationRule(
+                user_id=user_id,
+                category_id=category_id,
+                pattern=clean_pattern,
+                match_type="CONTAINS",
+                priority=10,  # Prioridade alta para regra de reforço
+            )
+            db.add(rule)
+
+    @classmethod
     def reclassify_item(
         cls,
         db: Session,
@@ -125,35 +158,90 @@ class CategorizerService:
         item.category_id = new_category.id
 
         if apply_to_future:
-            # Limpa o texto da descrição para usar como padrão chave (remove números residuais e pontuações)
-            clean_pattern = re.sub(r'[\d\.\-\*/]+', ' ', item.description).strip()
-            if not clean_pattern:
-                clean_pattern = item.description.strip()
-
-            clean_pattern = clean_pattern.upper()
-
-            # Verifica se já existe uma regra igual para atualizar ou cria nova
-            existing_rule = (
-                db.query(CategorizationRule)
-                .filter(
-                    CategorizationRule.user_id == user_id,
-                    CategorizationRule.pattern == clean_pattern
-                )
-                .first()
-            )
-
-            if existing_rule:
-                existing_rule.category_id = new_category.id
-            else:
-                rule = CategorizationRule(
-                    user_id=user_id,
-                    category_id=new_category.id,
-                    pattern=clean_pattern,
-                    match_type="CONTAINS",
-                    priority=10,  # Prioridade alta para regra de reforço
-                )
-                db.add(rule)
+            cls._upsert_user_rule(db, user_id, item.description, new_category.id)
 
         db.commit()
         db.refresh(item)
         return item
+
+    @classmethod
+    def bulk_reclassify_items(
+        cls,
+        db: Session,
+        user_id: str,
+        updates: List[Dict[str, str]],
+        apply_to_future: bool = True,
+    ) -> int:
+        """
+        Reclassifica múltiplos lançamentos pertencentes ao usuário em uma única transação.
+        Retorna a quantidade de itens efetivamente atualizados.
+        """
+        if not updates:
+            return 0
+
+        item_ids = [u["item_id"] for u in updates]
+        items = (
+            db.query(InvoiceItem)
+            .join(Invoice, InvoiceItem.invoice_id == Invoice.id)
+            .filter(Invoice.user_id == user_id, InvoiceItem.id.in_(item_ids))
+            .all()
+        )
+        items_by_id = {item.id: item for item in items}
+
+        category_ids = {u["new_category_id"] for u in updates}
+        valid_cat_ids = {
+            c.id for c in db.query(Category.id).filter(Category.id.in_(category_ids)).all()
+        }
+
+        updated_count = 0
+        for upd in updates:
+            item = items_by_id.get(upd["item_id"])
+            new_cat_id = upd["new_category_id"]
+            if not item or new_cat_id not in valid_cat_ids:
+                continue
+
+            if item.category_id != new_cat_id:
+                item.category_id = new_cat_id
+                updated_count += 1
+                if apply_to_future:
+                    cls._upsert_user_rule(db, user_id, item.description, new_cat_id)
+
+        if updated_count > 0:
+            db.commit()
+        return updated_count
+
+    @classmethod
+    def reapply_rules_to_invoice(
+        cls,
+        db: Session,
+        user_id: str,
+        invoice_id: str,
+        only_others: bool = False,
+    ) -> Dict[str, int]:
+        """
+        Reavalia os lançamentos de uma fatura já carregada usando as regras personalizadas
+        e o dicionário léxico atuais.
+        """
+        invoice = (
+            db.query(Invoice)
+            .filter(Invoice.id == invoice_id, Invoice.user_id == user_id)
+            .first()
+        )
+        if not invoice:
+            raise ValueError("Fatura não encontrada para este usuário.")
+
+        default_cat = cls.get_default_category(db) if only_others else None
+        updated_count = 0
+
+        for item in invoice.items:
+            if only_others and default_cat and item.category_id != default_cat.id:
+                continue
+            suggested_cat = cls.categorize(db, user_id, item.description)
+            if item.category_id != suggested_cat.id:
+                item.category_id = suggested_cat.id
+                updated_count += 1
+
+        if updated_count > 0:
+            db.commit()
+
+        return {"total": len(invoice.items), "updated": updated_count}
