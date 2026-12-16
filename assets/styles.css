@@ -16,10 +16,6 @@ html, body, .stApp,
     color: #f5f5f0 !important;
 }
 
-<<<<<<< HEAD
-.block-container {
-    padding-top: 3.5rem !important;
-=======
 [data-testid="stHeader"] {
     background-color: transparent !important;
 }
@@ -27,7 +23,6 @@ html, body, .stApp,
 .block-container,
 [data-testid="stMainBlockContainer"] {
     padding-top: 4.5rem !important;
->>>>>>> 180da16 (ajuste css)
     padding-bottom: 2rem !important;
     max-width: 1440px !important;
 }
@@ -106,13 +101,7 @@ h1, h2, h3, h4, h5, h6 {
     letter-spacing: -0.01em !important;
 }
 
-<<<<<<< HEAD
-[data-testid="stAppViewContainer"] p,
-[data-testid="stAppViewContainer"] li,
-[data-testid="stAppViewContainer"] span:not(.bauhaus-nav-back span):not(.bauhaus-link span) {
-=======
 p, li, span:not(.bauhaus-nav-back span):not(.bauhaus-link span) {
->>>>>>> 180da16 (ajuste css)
     color: #f5f5f0;
 }
 
@@ -193,11 +182,7 @@ hr {
     align-items: flex-end;
     flex-wrap: wrap;
     gap: 16px;
-<<<<<<< HEAD
-    padding-top: 24px; /* Evita que o topo seja cortado pelo header do Streamlit */
-=======
     padding-top: 12px;
->>>>>>> 180da16 (ajuste css)
     padding-bottom: 18px;
     margin-bottom: 22px;
     border-bottom: 2px solid #eee41f;
@@ -232,16 +217,6 @@ hr {
     margin: 6px 0 0 0;
 }
 
-<<<<<<< HEAD
-/* Estado normal: fundo amarelo, texto e filhos pretos */
-div[data-testid="stMarkdownContainer"] a.bauhaus-nav-back,
-a.bauhaus-nav-back,
-a.bauhaus-nav-back:link,
-a.bauhaus-nav-back:visited {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-=======
 /* Botão ← INÍCIO: fundo amarelo e texto PRETO sem o mouse */
 div[data-testid="stMarkdownContainer"] a.bauhaus-nav-back,
 div[data-testid="stMarkdownContainer"] a.bauhaus-nav-back:link,
@@ -252,7 +227,6 @@ a.bauhaus-nav-back:visited {
     display: inline-flex !important;
     align-items: center !important;
     gap: 8px !important;
->>>>>>> 180da16 (ajuste css)
     background-color: #eee41f !important;
     color: #000000 !important;
     -webkit-text-fill-color: #000000 !important;
@@ -267,21 +241,12 @@ a.bauhaus-nav-back:visited {
 }
 
 div[data-testid="stMarkdownContainer"] a.bauhaus-nav-back *,
-<<<<<<< HEAD
-=======
 div[data-testid="stMarkdownContainer"] a.bauhaus-nav-back:link *,
 div[data-testid="stMarkdownContainer"] a.bauhaus-nav-back:visited *,
->>>>>>> 180da16 (ajuste css)
 a.bauhaus-nav-back *,
 a.bauhaus-nav-back:link *,
 a.bauhaus-nav-back:visited * {
     color: #000000 !important;
-<<<<<<< HEAD
-}
-
-/* Estado hover: fundo preto, texto e filhos amarelos */
-div[data-testid="stMarkdownContainer"] a.bauhaus-nav-back:hover,
-=======
     -webkit-text-fill-color: #000000 !important;
 }
 
@@ -289,27 +254,16 @@ div[data-testid="stMarkdownContainer"] a.bauhaus-nav-back:hover,
 div[data-testid="stMarkdownContainer"] a.bauhaus-nav-back:hover,
 div[data-testid="stMarkdownContainer"] a.bauhaus-nav-back:focus,
 div[data-testid="stMarkdownContainer"] a.bauhaus-nav-back:active,
->>>>>>> 180da16 (ajuste css)
 a.bauhaus-nav-back:hover,
 a.bauhaus-nav-back:focus,
 a.bauhaus-nav-back:active {
     background-color: #000000 !important;
-<<<<<<< HEAD
-    color: #eee41f !important;
-=======
     color: #ffffff !important;
     -webkit-text-fill-color: #ffffff !important;
->>>>>>> 180da16 (ajuste css)
     border-color: #eee41f !important;
 }
 
 div[data-testid="stMarkdownContainer"] a.bauhaus-nav-back:hover *,
-<<<<<<< HEAD
-a.bauhaus-nav-back:hover *,
-a.bauhaus-nav-back:focus *,
-a.bauhaus-nav-back:active * {
-    color: #eee41f !important;
-=======
 div[data-testid="stMarkdownContainer"] a.bauhaus-nav-back:focus *,
 div[data-testid="stMarkdownContainer"] a.bauhaus-nav-back:active *,
 a.bauhaus-nav-back:hover *,
@@ -317,7 +271,6 @@ a.bauhaus-nav-back:focus *,
 a.bauhaus-nav-back:active * {
     color: #ffffff !important;
     -webkit-text-fill-color: #ffffff !important;
->>>>>>> 180da16 (ajuste css)
 }
 
 .bauhaus-section-title {
@@ -334,6 +287,7 @@ a.bauhaus-nav-back:active * {
     padding-bottom: 6px;
     border-bottom: 1px solid #262626;
 }
+
 /* ==========================================================================
    Cards de KPI Executivos (Estilo Bauhaus - Cantos Retos 0px)
    ========================================================================== */
@@ -433,36 +387,12 @@ a.bauhaus-nav-back:active * {
 /* ==========================================================================
    Botões Bauhaus (Cantos 0px, Contraste Preto/Amarelo)
    ========================================================================== */
-<<<<<<< HEAD
-/* Botão Secundário (Padrão, incluindo submit secundário de forms) */
-.stButton>button,
-.stButton>button p,
-.stButton>button span,
-[data-testid="stFormSubmitButton"]>button,
-[data-testid="stFormSubmitButton"]>button p,
-[data-testid="stFormSubmitButton"]>button span,
-[data-testid="stBaseButton-secondary"],
-[data-testid="stBaseButton-secondary"] p,
-[data-testid="stBaseButton-secondary"] span,
-[data-testid="stBaseButton-secondaryFormSubmit"],
-[data-testid="stBaseButton-secondaryFormSubmit"] p,
-[data-testid="stBaseButton-secondaryFormSubmit"] span {
-    background-color: #0d0d10 !important;
-    color: #eee41f !important;
-}
-
-.stButton>button,
-[data-testid="stFormSubmitButton"]>button,
-[data-testid="stBaseButton-secondary"],
-[data-testid="stBaseButton-secondaryFormSubmit"] {
-=======
 /* 1. TODOS os botões secundários (Fundo Preto, Texto Amarelo) */
 .stButton > button:not([kind="primary"]):not([data-testid="baseButton-primary"]),
 [data-testid="stFormSubmitButton"] > button:not([kind="primary"]):not([kind="primaryFormSubmit"]):not([data-testid="baseButton-primaryFormSubmit"]) {
     background-color: #0d0d10 !important;
     color: #eee41f !important;
     -webkit-text-fill-color: #eee41f !important;
->>>>>>> 180da16 (ajuste css)
     border: 2px solid #eee41f !important;
     border-radius: 0 !important;
     font-family: 'Jost', 'Inter', sans-serif !important;
@@ -473,28 +403,6 @@ a.bauhaus-nav-back:active * {
     transition: all 0.15s ease !important;
 }
 
-<<<<<<< HEAD
-.stButton>button:hover,
-.stButton>button:hover p,
-.stButton>button:hover span,
-[data-testid="stFormSubmitButton"]>button:hover,
-[data-testid="stFormSubmitButton"]>button:hover p,
-[data-testid="stFormSubmitButton"]>button:hover span,
-[data-testid="stBaseButton-secondary"]:hover,
-[data-testid="stBaseButton-secondary"]:hover p,
-[data-testid="stBaseButton-secondary"]:hover span,
-[data-testid="stBaseButton-secondaryFormSubmit"]:hover,
-[data-testid="stBaseButton-secondaryFormSubmit"]:hover p,
-[data-testid="stBaseButton-secondaryFormSubmit"]:hover span {
-    background-color: #eee41f !important;
-    color: #000000 !important;
-}
-
-.stButton>button:hover,
-[data-testid="stFormSubmitButton"]>button:hover,
-[data-testid="stBaseButton-secondary"]:hover,
-[data-testid="stBaseButton-secondaryFormSubmit"]:hover {
-=======
 .stButton > button:not([kind="primary"]):not([data-testid="baseButton-primary"]) *,
 [data-testid="stFormSubmitButton"] > button:not([kind="primary"]):not([kind="primaryFormSubmit"]):not([data-testid="baseButton-primaryFormSubmit"]) * {
     color: #eee41f !important;
@@ -507,56 +415,16 @@ a.bauhaus-nav-back:active * {
     background-color: #eee41f !important;
     color: #000000 !important;
     -webkit-text-fill-color: #000000 !important;
->>>>>>> 180da16 (ajuste css)
     transform: translate(-2px, -2px) !important;
     box-shadow: 4px 4px 0px #ffffff !important;
 }
 
-<<<<<<< HEAD
-/* Botão Primário (Fundo Amarelo, Texto Preto - inclui submit primário de forms) */
-.stButton>button[kind="primary"],
-.stButton>button[kind="primary"] p,
-.stButton>button[kind="primary"] span,
-[data-testid="stBaseButton-primary"],
-[data-testid="stBaseButton-primary"] p,
-[data-testid="stBaseButton-primary"] span,
-[data-testid="stBaseButton-primaryFormSubmit"],
-[data-testid="stBaseButton-primaryFormSubmit"] p,
-[data-testid="stBaseButton-primaryFormSubmit"] span {
-    background-color: #eee41f !important;
-=======
 .stButton > button:not([kind="primary"]):not([data-testid="baseButton-primary"]):hover *,
 [data-testid="stFormSubmitButton"] > button:not([kind="primary"]):not([kind="primaryFormSubmit"]):not([data-testid="baseButton-primaryFormSubmit"]):hover * {
->>>>>>> 180da16 (ajuste css)
     color: #000000 !important;
     -webkit-text-fill-color: #000000 !important;
 }
 
-<<<<<<< HEAD
-.stButton>button[kind="primary"],
-[data-testid="stBaseButton-primary"],
-[data-testid="stBaseButton-primaryFormSubmit"] {
-    border: 2px solid #eee41f !important;
-}
-
-.stButton>button[kind="primary"]:hover,
-.stButton>button[kind="primary"]:hover p,
-.stButton>button[kind="primary"]:hover span,
-[data-testid="stBaseButton-primary"]:hover,
-[data-testid="stBaseButton-primary"]:hover p,
-[data-testid="stBaseButton-primary"]:hover span,
-[data-testid="stBaseButton-primaryFormSubmit"]:hover,
-[data-testid="stBaseButton-primaryFormSubmit"]:hover p,
-[data-testid="stBaseButton-primaryFormSubmit"]:hover span {
-    background-color: #ffffff !important;
-    color: #000000 !important;
-}
-
-.stButton>button[kind="primary"]:hover,
-[data-testid="stBaseButton-primary"]:hover,
-[data-testid="stBaseButton-primaryFormSubmit"]:hover {
-    border-color: #ffffff !important;
-=======
 /* 2. TODOS os botões primários e de envio (Fundo Amarelo, Texto PRETO) */
 .stButton > button[kind="primary"],
 .stButton > button[data-testid="baseButton-primary"],
@@ -596,7 +464,6 @@ a.bauhaus-nav-back:active * {
     -webkit-text-fill-color: #000000 !important;
     border-color: #ffffff !important;
     transform: translate(-2px, -2px) !important;
->>>>>>> 180da16 (ajuste css)
     box-shadow: 4px 4px 0px #eee41f !important;
 }
 
@@ -620,28 +487,6 @@ a.bauhaus-nav-back:active * {
     color: #f5f5f0 !important;
 }
 
-[data-baseweb="input"] input,
-[data-baseweb="select"] input {
-    color: #f5f5f0 !important;
-    caret-color: #eee41f !important;
-}
-
-[data-baseweb="input"] input::placeholder,
-[data-baseweb="select"] input::placeholder {
-    color: #a1a1aa !important;
-}
-
-[data-baseweb="tag"] {
-    background-color: #eee41f !important;
-    color: #000000 !important;
-    border-radius: 0 !important;
-}
-
-[data-baseweb="tag"] span,
-[data-baseweb="tag"] svg {
-    color: #000000 !important;
-}
-
 [data-baseweb="select"] > div:hover,
 [data-baseweb="input"] > div:hover,
 [data-baseweb="select"] > div:focus-within,
@@ -649,25 +494,17 @@ a.bauhaus-nav-back:active * {
     border-color: #eee41f !important;
 }
 
-[data-baseweb="popover"],
-[data-baseweb="popover"] > div,
-[data-baseweb="menu"],
-[data-baseweb="menu"] ul,
-[role="listbox"] {
+[data-baseweb="popover"], [data-baseweb="menu"] {
     background-color: #0d0d10 !important;
     border: 1px solid #eee41f !important;
     border-radius: 0 !important;
 }
 
-[data-baseweb="menu"] li,
-[role="listbox"] [role="option"] {
+[data-baseweb="menu"] li {
     color: #f5f5f0 !important;
-    background-color: #0d0d10 !important;
 }
 
-[data-baseweb="menu"] li:hover,
-[role="listbox"] [role="option"]:hover,
-[role="listbox"] [role="option"][aria-selected="true"] {
+[data-baseweb="menu"] li:hover {
     background-color: #eee41f !important;
     color: #000000 !important;
 }
@@ -685,10 +522,6 @@ a.bauhaus-nav-back:active * {
     background-color: #141418 !important;
 }
 
-<<<<<<< HEAD
-/* Área interna (dropzone) que estava branca */
-=======
->>>>>>> 180da16 (ajuste css)
 [data-testid="stFileUploaderDropzone"] {
     background-color: #0d0d10 !important;
     color: #f5f5f0 !important;
@@ -702,17 +535,10 @@ a.bauhaus-nav-back:active * {
     color: #f5f5f0 !important;
 }
 
-<<<<<<< HEAD
-/* Botão "Upload" / "Browse files" dentro do uploader */
-[data-testid="stFileUploaderDropzone"] button {
-    background-color: #eee41f !important;
-    color: #000000 !important;
-=======
 [data-testid="stFileUploaderDropzone"] button {
     background-color: #eee41f !important;
     color: #000000 !important;
     -webkit-text-fill-color: #000000 !important;
->>>>>>> 180da16 (ajuste css)
     border: 2px solid #eee41f !important;
     border-radius: 0 !important;
     font-weight: 700 !important;
@@ -720,27 +546,18 @@ a.bauhaus-nav-back:active * {
 
 [data-testid="stFileUploaderDropzone"] button * {
     color: #000000 !important;
-<<<<<<< HEAD
-=======
     -webkit-text-fill-color: #000000 !important;
->>>>>>> 180da16 (ajuste css)
 }
 
 [data-testid="stFileUploaderDropzone"] button:hover {
     background-color: #000000 !important;
     color: #eee41f !important;
-<<<<<<< HEAD
-=======
     -webkit-text-fill-color: #eee41f !important;
->>>>>>> 180da16 (ajuste css)
 }
 
 [data-testid="stFileUploaderDropzone"] button:hover * {
     color: #eee41f !important;
-<<<<<<< HEAD
-=======
     -webkit-text-fill-color: #eee41f !important;
->>>>>>> 180da16 (ajuste css)
 }
 
 /* Tabelas e Dataframes */
@@ -750,17 +567,6 @@ a.bauhaus-nav-back:active * {
     border-radius: 0 !important;
     margin-bottom: 1rem !important;
     position: relative !important;
-}
-
-[data-testid="stElementToolbar"] {
-    background-color: #0d0d10 !important;
-    border: 1px solid #3f3f46 !important;
-    border-radius: 0 !important;
-}
-
-[data-testid="stElementToolbar"] button,
-[data-testid="stElementToolbar"] span {
-    color: #f5f5f0 !important;
 }
 
 /* Abas (Tabs) */
@@ -808,12 +614,7 @@ a.bauhaus-nav-back:active * {
     overflow: hidden !important;
 }
 
-[data-testid="stExpander"] details {
-    background-color: #0d0d10 !important;
-}
-
 [data-testid="stExpander"] summary {
-    background-color: #0d0d10 !important;
     color: #f5f5f0 !important;
     font-weight: 700 !important;
     padding: 12px 16px !important;
@@ -821,10 +622,6 @@ a.bauhaus-nav-back:active * {
     display: flex !important;
     align-items: center !important;
     gap: 10px !important;
-}
-
-[data-testid="stExpander"] summary:hover {
-    background-color: #141418 !important;
 }
 
 [data-testid="stExpander"] summary p {
@@ -1064,7 +861,7 @@ a.bauhaus-nav-back:active * {
     text-transform: uppercase;
     border-bottom: 2px solid #000000;
     padding-bottom: 2px;
-    transition: padding-left 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+    transition: padding-left 0.15s ease, opacity 0.15s ease;
 }
 
 .bauhaus-link:hover {
@@ -1077,29 +874,15 @@ a.bauhaus-nav-back:active * {
     padding: 10px 18px;
 }
 
-/* Especificidade maior que .bauhaus-card * e que o CSS nativo do Streamlit */
-.bauhaus-card a.bauhaus-link.bauhaus-link-primary:hover,
-.bauhaus-card a.bauhaus-link.bauhaus-link-primary:focus,
-a.bauhaus-link.bauhaus-link-primary:hover,
-a.bauhaus-link.bauhaus-link-primary:focus {
-    padding-left: 22px;
-    background-color: #000000 !important;
-    color: #eee41f !important;
-    opacity: 1 !important;
-}
-
-.bauhaus-card a.bauhaus-link.bauhaus-link-primary:hover span,
-.bauhaus-card a.bauhaus-link.bauhaus-link-primary:focus span,
-a.bauhaus-link.bauhaus-link-primary:hover span,
-a.bauhaus-link.bauhaus-link-primary:focus span {
-    color: #eee41f !important;
-}
-
 .bauhaus-link-primary:hover {
     padding-left: 22px;
     background-color: #000000 !important;
     color: #eee41f !important;
-    opacity: 1!important;
+    opacity: 1;
+}
+
+.bauhaus-link-primary:hover span {
+    color: #eee41f !important;
 }
 
 @media (max-width: 960px) {
