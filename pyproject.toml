@@ -16,6 +16,7 @@ dependencies = [
     "bcrypt>=4.1.0",
     "python-dotenv>=1.0.1",
     "pydantic>=2.7.0",
+    "aiosqlite>=0.22.1",
 ]
 
 [tool.uv]

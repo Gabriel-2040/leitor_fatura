@@ -36,7 +36,7 @@ def render_category_donut_chart(by_category: List[Dict[str, Any]]) -> go.Figure:
                     x=0.5,
                     y=0.5,
                     showarrow=False,
-                    font=dict(size=13, color="#a1a1aa"),
+                    font=dict(size=16, color="#a1a1aa"),
                 )
             ],
         )
@@ -54,7 +54,7 @@ def render_category_donut_chart(by_category: List[Dict[str, Any]]) -> go.Figure:
                 values=values,
                 hole=0.56,
                 marker=dict(colors=colors, line=dict(color="#000000", width=3)),
-                textinfo="percent+label",
+                textinfo="percent",
                 textposition="inside",
                 insidetextorientation="radial",
                 hovertemplate="<b>%{label}</b><br>R$ %{value:,.2f}<br>(%{percent})<extra></extra>",
@@ -70,7 +70,7 @@ def render_category_donut_chart(by_category: List[Dict[str, Any]]) -> go.Figure:
             y=-0.25,
             xanchor="center",
             x=0.5,
-            font=dict(size=11, color="#d4d4d8"),
+            font=dict(size=13, color="#d4d4d8"),
         ),
         height=380,
     )
@@ -177,7 +177,7 @@ def render_projections_chart(projections: List[Dict[str, Any]]) -> go.Figure:
             y=totals,
             mode="lines+markers",
             name="Curva de Quitação",
-            line=dict(color="#e1251b", width=3),
+            line=dict(color="#e1251b", width=3, shape="spline", smoothing=1.0), 
             marker=dict(size=9, color="#e1251b", symbol="square", line=dict(color="#000000", width=1)),
             hoverinfo="skip",
         )
